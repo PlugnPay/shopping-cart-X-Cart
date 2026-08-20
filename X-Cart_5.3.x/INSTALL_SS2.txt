@@ -1,0 +1,66 @@
+====================================================
+PlugnPay Smart Screens v2
+Payment module for X-Cart Shopping Cart v5.3.x
+====================================================
+
+***** IMPORTANT NOTES *****
+This module is provided "AS IS". Limited technical support assistance
+will be given to help diagnose/address problems with this module.
+
+This module uses PlugnPay hosted checkout (Smart Screens v2) and does
+not collect payment-card data in X-Cart. HTTPS on the store is
+recommended but not required.
+
+Compatible with X-Cart v5.3.x.
+***************************
+
+To Install:
+
+1. Download xcart_5.3_ss2_module.zip from this folder
+   (or use the src/ tree in this repository).
+
+2. Unzip into the root directory of X-Cart on your server.
+   Preserve the folder structure so files land at:
+
+     classes/XLite/Module/PlugnPay/Payment/Main.php
+     classes/XLite/Module/PlugnPay/Payment/install.yaml
+     classes/XLite/Module/PlugnPay/Payment/Model/Payment/Processor/SS2Payment.php
+     skins/admin/modules/PlugnPay/Payment/config.twig
+
+3. Load the YAML file into the X-Cart database.
+   (https://devs.x-cart.com/getting_started/x-cart_sdk.html#loading-yaml-file)
+
+4. Re-deploy the store so the module appears in Admin.
+
+5. Go to Store setup > Payment methods, click Add payment method,
+   search for PlugnPay, and add PlugnPay SSv2.
+
+6. Enable the method (Inactive/Active slider) and set your PlugnPay
+   account username in the module settings.
+
+To test:
+
+1. Add products to the cart and proceed to checkout.
+   (If using PlugnPay Testing Mode, keep the total under 1000.00.)
+
+2. Choose the new payment method, place the order, and complete
+   payment on the PlugnPay billing page.
+
+3. After a successful payment you should return to a thank-you page
+   with the order marked Paid.
+
+If you run into problems:
+
+- Confirm files were uploaded into the correct folders.
+- PHP files: chmod 755. Other files: chmod 644.
+- Clear the browser cache, re-load install.yaml, and re-deploy
+  if the method does not appear.
+
+See the package overview:
+  X-Cart_5.3.x/README.md
+
+Vendor notes:
+  src/readme.txt
+
+Source (development):
+  src/
